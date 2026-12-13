@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Socle d'Évaluation IMPACT 2026 — HEAL Haïti</title>
+  <style>
+    :root {
+      --navy: #14284b;
+      --navy-dark: #0d1b34;
+      --green: #38a13a;
+      --green-dark: #287d2a;
+      --sky: #25a8e0;
+      --bg: #f3f7fb;
+      --card: #ffffff;
+      --border: #d8e2ee;
+      --text: #162238;
+      --muted: #5a6b85;
+      --danger: #c62828;
+      --success: #1b6e28;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(20, 40, 75, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 3px solid var(--green);
+      box-shadow: 0 2px 10px rgba(20, 40, 75, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-logo {
+      height: 54px;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-meta {
+      border-left: 2px solid var(--border);
+      padding-left: 0.9rem;
+    }
+
+    .brand-org {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--sky);
+      background: #f6fbff;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    .btn-danger {
+      background: #fff5f5;
+      color: var(--danger);
+      border-color: #f3c4c4;
+    }
+
+    .btn-danger:hover {
+      background: #ffe5e5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, #1d3e73 65%, #1d6f54 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.55rem;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.96rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .progress-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--navy);
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: #e6eef7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-num {
+      background: var(--navy);
+      color: #fff;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--navy);
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid #c6d4e5;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(37, 168, 224, 0.16);
+    }
+
+    .error-border {
+      border-color: var(--danger) !important;
+      background: #fff8f8 !important;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    .scale-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    .scale-pill {
+      position: relative;
+    }
+
+    .scale-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .scale-pill span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid #c6d4e5;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--navy);
+      background: #f8fbff;
+      transition: all 0.15s ease;
+    }
+
+    .scale-pill input:checked + span {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem 1rem;
+      margin-top: 0.35rem;
+    }
+
+    @media (max-width: 650px) {
+      .check-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 0.2rem;
+      width: auto;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #eef4fa;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .day-tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e3f4fc;
+      color: #0d638a;
+    }
+
+    .med-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .med-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .med-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      background: #fafcff;
+    }
+
+    .med-class {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .alert {
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .alert-success {
+      background: #edf9ef;
+      border: 1px solid #b5e3be;
+      color: var(--success);
+    }
+
+    .alert-error {
+      background: #fff2f2;
+      border: 1px solid #f5c2c2;
+      color: var(--danger);
+    }
+
+    .alert-info {
+      background: #eef7fd;
+      border: 1px solid #bdddf5;
+      color: var(--navy);
+    }
+
+    .editor-panel {
+      display: none;
+    }
+
+    .editor-panel.active {
+      display: block;
+    }
+
+    .participant-panel.hidden {
+      display: none;
+    }
+
+    .editor-auth-box {
+      background: #f6f9fd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .chip {
+      background: #e6f0fa;
+      color: var(--navy);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <img id="orgLogoImg" class="brand-logo" src="data:image/png;base64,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" alt="Logo IMPACT / HEAL Haïti" />
+        <div class="brand-meta">
+          <div class="brand-org">HEAL Haïti — Programme IMPACT 2026</div>
+          <div class="brand-title">Socle d'Évaluation de Suivi à 6 Mois (Mai 2026)</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn" id="btnSwitchParticipant">Formulaire Participant</button>
+        <button type="button" class="btn" id="btnSwitchEditor">Mode Éditeur &amp; Export CSV</button>
+        <button type="button" class="btn btn-green" id="btnQuickCsv">Exporter CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <h1>Évaluation de la Formation IMPACT 2026 — Suivi à 6 Mois (Mai 2026)</h1>
+      <p>
+        Questionnaire structuré destiné aux professionnels de santé formés par <strong>HEAL Haïti</strong> afin d'évaluer l'impact
+        professionnel à 6 mois, l'application clinique des modules, la journée de dépistage du cancer du col de l'utérus
+        et la journée de clinique mobile de santé mentale.
+      </p>
+      <div class="badges">
+        <span class="badge">23 participants répertoriés</span>
+        <span class="badge">Suivi à 6 mois — Mai 2026</span>
+        <span class="badge">Dépistage du col de l'utérus</span>
+        <span class="badge">Clinique mobile de santé mentale</span>
+        <span class="badge">Export CSV (UTF-8)</span>
+      </div>
+    </section>
+
+    <div id="globalFeedback"></div>
+
+    <!-- VUE PARTICIPANT -->
+    <div id="participantView" class="participant-panel">
+      <div class="progress-box">
+        <div class="progress-top">
+          <span id="progressLabel">Progression des champs obligatoires : 0%</span>
+          <span id="draftStatus">Brouillon enregistré automatiquement</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <form id="impactEvalForm" novalidate>
+        <!-- SECTION 1 : IDENTIFICATION -->
+        <section class="section-card">
+          <div class="section-header">
+            <span class="section-num">1</span>
+            <div>
+              <h2 class="section-title">Identification du participant &amp; confirmation des coordonnées</h2>
+              <p class="section-sub">Sélectionnez votre profil dans la liste des 23 inscrits/participants ou vérifiez vos coordonnées.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="participantSelect">Sélection rapide dans la liste des participants (23)</label>
+            <select id="participantSelect">
+              <option value="">-- Choisir un participant ou saisir manuellement --</option>
+            </select>
+            <span class="hint">La sélection pré-remplit automatiquement le nom, l'adresse e-mail et le téléphone/WhatsApp lorsque disponibles.</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="fullName">Nom complet <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" required placeholder="Prénom et Nom" />
+              <div class="error-msg" id="err-fullName">Veuillez indiquer votre nom complet.</div>
+            </div>
+
+            <div class="field">
+              <label for="email">Adresse e-mail <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="exemple@domaine.com" />
+              <div class="error-msg" id="err-email">Veuillez saisir une adresse e-mail valide.</div>
+            </div>
+
+            <div class="field">
+              <label for="phone">Téléphone / WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" required placeholder="+509 / numéro WhatsApp" />
+              <div class="error-msg" id="err-phone">Veuillez indiquer un numéro de téléphone ou WhatsApp.</div>
+            </div>
+
+            <div class="field">
+              <label for="category">Catégorie de professionnel <span class="req">*</span></label>
+              <select id="category" name="category" required>
+                <option value="">-- Sélectionner --</option>
+                <option value="Médecin">Médecin</option>
+                <option value="Médecin résident">Médecin résident</option>
+                <option value="Infirmier(ère) clinicien(ne)">Infirmier(ère) clinicien(ne)</option>
+                <option value="Infirmier(ère) praticien(ne)">Infirmier(ère) praticien(ne)</option>
+                <option value="Autre professionnel de santé">Autre professionnel de santé</option>
+              </select>
+              <div class="error-msg" id="err-category">Veuillez sélectionner votre catégorie professionnelle.</div>
+            </div>
+
+            <div class="field">
+              <label for="institution">Institution / Établissement d'affiliation <span class="req">*</span></label>
+              <input type="text" id="institution" name="institution" required placeholder="Hôpital, centre de santé, clinique..." />
+              <div class="error-msg" id="err-institution">Veuillez indiquer votre institution d'affiliation.</div>
+            </div>
+
+            <div class="field">
+              <label for="city">Ville / Commune d'exercice <span class="req">*</span></label>
+              <input type="text" id="city" name="city" required placeholder="Ex. : Cap-Haïtien, Port-au-Prince, Hinche..." />
+              <div class="error-msg" id="err-city">Veuillez indiquer votre ville ou commune d'exercice.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2 : ÉVALUATION À 6 MOIS -->
+        <section class="section-card">
+          <div class="section-header">
+            <span class="section-num">2</span>
+            <div>
+              <h2 class="section-title">Évaluation globale à 6 mois (Mai 2026) &amp; impact professionnel</h2>
+              <p class="section-sub">Satisfaction, accueil par l'équipe organisatrice HEAL Haïti, impact sur la vie professionnelle, points forts, limites et recommandations.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Degré de satisfaction globale (1 = Très insatisfait, 5 = Très satisfait) <span class="req">*</span></label>
+              <div class="scale-row" id="satisfactionScale">
+                <label class="scale-pill"><input type="radio" name="satisfaction" value="1" required /><span>1</span></label>
+                <label class="scale-pill"><input type="radio" name="satisfaction" value="2" /><span>2</span></label>
+                <label class="scale-pill"><input type="radio" name="satisfaction" value="3" /><span>3</span></label>
+                <label class="scale-pill"><input type="radio" name="satisfaction" value="4" /><span>4</span></label>
+                <label class="scale-pill"><input type="radio" name="satisfaction" value="5" /><span>5</span></label>
+              </div>
+              <div class="error-msg" id="err-satisfaction">Veuillez sélectionner un niveau de satisfaction.</div>
+            </div>
+
+            <div class="field">
+              <label>Accueil &amp; accompagnement par l'équipe organisatrice (1 à 5) <span class="req">*</span></label>
+              <div class="scale-row" id="welcomeScale">
+                <label class="scale-pill"><input type="radio" name="welcomeRating" value="1" required /><span>1</span></label>
+                <label class="scale-pill"><input type="radio" name="welcomeRating" value="2" /><span>2</span></label>
+                <label class="scale-pill"><input type="radio" name="welcomeRating" value="3" /><span>3</span></label>
+                <label class="scale-pill"><input type="radio" name="welcomeRating" value="4" /><span>4</span></label>
+                <label class="scale-pill"><input type="radio" name="welcomeRating" value="5" /><span>5</span></label>
+              </div>
+              <div class="error-msg" id="err-welcomeRating">Veuillez évaluer l'accueil de l'équipe organisatrice.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="proImpact">Impact de la formation IMPACT 2026 sur votre vie professionnelle après 6 mois <span class="req">*</span></label>
+            <textarea id="proImpact" name="proImpact" rows="3" required placeholder="Comment la formation a-t-elle influencé votre pratique quotidienne, votre leadership, votre prise de décision clinique ou votre parcours professionnel ?"></textarea>
+            <div class="error-msg" id="err-proImpact">Veuillez décrire l'impact sur votre vie professionnelle.</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="strengths">Points forts de la formation <span class="req">*</span></label>
+              <textarea id="strengths" name="strengths" rows="3" required placeholder="Quels ont été les principaux atouts (formateurs, contenu pratique, échanges, ateliers) ?"></textarea>
+              <div class="error-msg" id="err-strengths">Veuillez indiquer les points forts.</div>
+            </div>
+
+            <div class="field">
+              <label for="improvements">Points à améliorer <span class="req">*</span></label>
+              <textarea id="improvements" name="improvements" rows="3" required placeholder="Quels aspects logistiques, pédagogiques ou organisationnels méritent d'être améliorés ?"></textarea>
+              <div class="error-msg" id="err-improvements">Veuillez indiquer les points à améliorer.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="recommendations">Recommandations pour les prochaines éditions d'IMPACT <span class="req">*</span></label>
+            <textarea id="recommendations" name="recommendations" rows="3" required placeholder="Vos suggestions concrètes pour renforcer les futures sessions de formation."></textarea>
+            <div class="error-msg" id="err-recommendations">Veuillez formuler vos recommandations pour les prochaines formations.</div>
+          </div>
+        </section>
+
+        <!-- SECTION 3 : MESURES COMPLÉMENTAIRES D'ÉVALUATION -->
+        <section class="section-card">
+          <div class="section-header">
+            <span class="section-num">3</span>
+            <div>
+              <h2 class="section-title">Mesures complémentaires d'évaluation à 6 mois</h2>
+              <p class="section-sub">Indicateurs complémentaires de rétention des acquis, fréquence d'application, diffusion et recommandation.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="confidenceGain">Confiance clinique renforcée (1 à 5) <span class="req">*</span></label>
+              <select id="confidenceGain" name="confidenceGain" required>
+                <option value="">-- Choisir --</option>
+                <option value="1 - Très faible">1 - Très faible</option>
+                <option value="2 - Faible">2 - Faible</option>
+                <option value="3 - Modérée">3 - Modérée</option>
+                <option value="4 - Élevée">4 - Élevée</option>
+                <option value="5 - Très élevée">5 - Très élevée</option>
+              </select>
+              <div class="error-msg" id="err-confidenceGain">Veuillez indiquer votre niveau de confiance clinique.</div>
+            </div>
+
+            <div class="field">
+              <label for="applicationFreq">Fréquence d'application des acquis <span class="req">*</span></label>
+              <select id="applicationFreq" name="applicationFreq" required>
+                <option value="">-- Choisir --</option>
+                <option value="Quotidienne">Quotidienne</option>
+                <option value="Hebdomadaire">Hebdomadaire</option>
+                <option value="Mensuelle">Mensuelle</option>
+                <option value="Occasionnelle">Occasionnelle</option>
+                <option value="Rarement / Jamais">Rarement / Jamais</option>
+              </select>
+              <div class="error-msg" id="err-applicationFreq">Veuillez sélectionner la fréquence d'application.</div>
+            </div>
+
+            <div class="field">
+              <label for="npsScore">Recommanderiez-vous IMPACT à un collègue ? (0 à 10) <span class="req">*</span></label>
+              <select id="npsScore" name="npsScore" required>
+                <option value="">-- Choisir --</option>
+                <option value="10">10 - Certainement</option>
+                <option value="9">9</option>
+                <option value="8">8</option>
+                <option value="7">7</option>
+                <option value="6">6</option>
+                <option value="5">5 - Neutre</option>
+                <option value="4">4</option>
+                <option value="3">3</option>
+                <option value="2">2</option>
+                <option value="1">1</option>
+                <option value="0">0 - Pas du tout</option>
+              </select>
+              <div class="error-msg" id="err-npsScore">Veuillez attribuer une note de recommandation.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Effets observés ou actions mises en place depuis la formation (plusieurs choix possibles)</label>
+            <div class="check-grid">
+              <label class="check-item"><input type="checkbox" name="outcomes" value="Amélioration du diagnostic / prise en charge" /> Amélioration du diagnostic ou de la prise en charge</label>
+              <label class="check-item"><input type="checkbox" name="outcomes" value="Partage des connaissances avec l'équipe" /> Partage des connaissances avec l'équipe soignante</label>
+              <label class="check-item"><input type="checkbox" name="outcomes" value="Sensibilisation communautaire / prévention" /> Sensibilisation communautaire ou prévention</label>
+              <label class="check-item"><input type="checkbox" name="outcomes" value="Réorientation plus précoce des cas complexes" /> Réorientation plus précoce des cas complexes</label>
+              <label class="check-item"><input type="checkbox" name="outcomes" value="Meilleure éthique / communication patient" /> Meilleure communication et éthique clinique</label>
+              <label class="check-item"><input type="checkbox" name="outcomes" value="Application de la réanimation / BCLS" /> Application des gestes d'urgence / BCLS</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="barriers">Principales contraintes ou barrières rencontrées pour appliquer les acquis</label>
+            <input type="text" id="barriers" name="barriers" placeholder="Ex. : rupture de médicaments, manque de matériel, charge de travail, protocole institutionnel..." />
+          </div>
+        </section>
+
+        <!-- SECTION 4 : SITUATION RÉELLE & MODULES DU CALENDRIER -->
+        <section class="section-card">
+          <div class="section-header">
+            <span class="section-num">4</span>
+            <div>
+              <h2 class="section-title">Situation professionnelle réelle vécue &amp; modules du calendrier IMPACT 2026</h2>
+              <p class="section-sub">Décrivez un cas réel appliqué sur le terrain et évaluez l'utilité des axes du programme IMPACT 2026.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="realCase">Décrire une situation professionnelle réelle où un contenu de la formation a été appliqué <span class="req">*</span></label>
+            <textarea id="realCase" name="realCase" rows="4" required placeholder="Précisez le contexte clinique ou communautaire, le module/contenu appliqué, la démarche suivie et l'évolution observée chez le patient ou l'équipe."></textarea>
+            <div class="error-msg" id="err-realCase">Veuillez décrire une situation professionnelle réelle.</div>
+          </div>
+
+          <div class="field">
+            <label>Évaluation de l'utilité pratique des axes &amp; modules du calendrier (1 = Peu utile, 5 = Très utile)</label>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Axe / Module du calendrier IMPACT 2026</th>
+                    <th>Jour / Séquence</th>
+                    <th>Utilité (1–5)</th>
+                  </tr>
+                </thead>
+                <tbody id="modulesRatingBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5 : DÉPISTAGE DU COL DE L'UTÉRUS & CLINIQUE MOBILE DE SANTÉ MENTALE -->
+        <section class="section-card">
+          <div class="section-header">
+            <span class="section-num">5</span>
+            <div>
+              <h2 class="section-title">Journée de dépistage du cancer du col de l'utérus &amp; clinique mobile de santé mentale</h2>
+              <p class="section-sub">Évaluation détaillée de ces deux volets clés et suggestions de médicaments essentiels pour la santé mentale.</p>
+            </div>
+          </div>
+
+          <h3 style="margin: 0 0 0.75rem; color: var(--navy); font-size: 1rem;">A. Journée de dépistage du cancer du col de l'utérus</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label>Appréciation globale de la journée de dépistage du col de l'utérus (1 à 5) <span class="req">*</span></label>
+              <div class="scale-row">
+                <label class="scale-pill"><input type="radio" name="cervicalRating" value="1" required /><span>1</span></label>
+                <label class="scale-pill"><input type="radio" name="cervicalRating" value="2" /><span>2</span></label>
+                <label class="scale-pill"><input type="radio" name="cervicalRating" value="3" /><span>3</span></label>
+                <label class="scale-pill"><input type="radio" name="cervicalRating" value="4" /><span>4</span></label>
+                <label class="scale-pill"><input type="radio" name="cervicalRating" value="5" /><span>5</span></label>
+              </div>
+              <div class="error-msg" id="err-cervicalRating">Veuillez noter la journée de dépistage du col de l'utérus.</div>
+            </div>
+
+            <div class="field">
+              <label for="cervicalGood">Qu'est-ce qui a été bon / réussi lors de cette journée ? <span class="req">*</span></label>
+              <textarea id="cervicalGood" name="cervicalGood" rows="2" required placeholder="Accueil des patientes, sensibilisation, dépistage, formation pratique/examen pelvien, organisation..."></textarea>
+              <div class="error-msg" id="err-cervicalGood">Veuillez indiquer ce qui a été bon lors du dépistage.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cervicalImprove">Défis ou améliorations proposées pour le dépistage du cancer du col de l'utérus</label>
+            <textarea id="cervicalImprove" name="cervicalImprove" rows="2" placeholder="Suivi des résultats positifs, matériel, orientation, confidentialité, temps alloué..."></textarea>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid var(--border); margin: 1.25rem 0;" />
+
+          <h3 style="margin: 0 0 0.75rem; color: var(--navy); font-size: 1rem;">B. Journée de clinique mobile de santé mentale &amp; suggestions de médicaments</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label>Appréciation globale de la clinique mobile de santé mentale (1 à 5) <span class="req">*</span></label>
+              <div class="scale-row">
+                <label class="scale-pill"><input type="radio" name="mhClinicRating" value="1" required /><span>1</span></label>
+                <label class="scale-pill"><input type="radio" name="mhClinicRating" value="2" /><span>2</span></label>
+                <label class="scale-pill"><input type="radio" name="mhClinicRating" value="3" /><span>3</span></label>
+                <label class="scale-pill"><input type="radio" name="mhClinicRating" value="4" /><span>4</span></label>
+                <label class="scale-pill"><input type="radio" name="mhClinicRating" value="5" /><span>5</span></label>
+              </div>
+              <div class="error-msg" id="err-mhClinicRating">Veuillez noter la clinique mobile de santé mentale.</div>
+            </div>
+
+            <div class="field">
+              <label for="mhClinicGood">Qu'est-ce qui a été bon lors de la clinique mobile de santé mentale ? <span class="req">*</span></label>
+              <textarea id="mhClinicGood" name="mhClinicGood" rows="2" required placeholder="Approche communautaire, écoute, évaluation psychiatrique/psychologique, réduction de la stigmatisation..."></textarea>
+              <div class="error-msg" id="err-mhClinicGood">Veuillez indiquer ce qui a été bon lors de la clinique mobile.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Suggestions de médicaments essentiels pour la santé mentale (sélection multiple possible)</label>
+            <div class="med-grid">
+              <div class="med-card">
+                <div class="med-class">Antipsychotiques</div>
+                <label class="check-item"><input type="checkbox" name="meds" value="Halopéridol (PO / IM)" /> Halopéridol (comprimés / injectable)</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Rispéridone" /> Rispéridone</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Chlorpromazine" /> Chlorpromazine</label>
+              </div>
+
+              <div class="med-card">
+                <div class="med-class">Antidépresseurs (ISRS / Tricycliques)</div>
+                <label class="check-item"><input type="checkbox" name="meds" value="Fluoxétine" /> Fluoxétine</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Sertraline" /> Sertraline</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Amitriptyline" /> Amitriptyline</label>
+              </div>
+
+              <div class="med-card">
+                <div class="med-class">Anxiolytiques / Prise en charge ponctuelle</div>
+                <label class="check-item"><input type="checkbox" name="meds" value="Lorazépam" /> Lorazépam (usage encadré / court terme)</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Diazépam" /> Diazépam (usage encadré / court terme)</label>
+              </div>
+
+              <div class="med-card">
+                <div class="med-class">Stabilisateurs de l'humeur / Antiépileptiques &amp; correcteurs</div>
+                <label class="check-item"><input type="checkbox" name="meds" value="Carbamazépine" /> Carbamazépine</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Acide valproïque" /> Acide valproïque</label>
+                <label class="check-item"><input type="checkbox" name="meds" value="Bipéridène / Trihexyphénidyle" /> Bipéridène / Trihexyphénidyle (effets extrapyramidaux)</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="medSuggestionsText">Quelles suggestions de médicaments et de dotation pharmaceutique faites-vous pour la santé mentale ? <span class="req">*</span></label>
+            <textarea id="medSuggestionsText" name="medSuggestionsText" rows="3" required placeholder="Précisez les molécules prioritaires, dosages/formes souhaités, besoins en continuité d'approvisionnement et précautions cliniques."></textarea>
+            <div class="error-msg" id="err-medSuggestionsText">Veuillez formuler vos suggestions de médicaments pour la santé mentale.</div>
+          </div>
+        </section>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="btn" id="btnResetForm">Réinitialiser le formulaire</button>
+          <button type="submit" class="btn btn-primary" style="padding: 0.65rem 1.4rem; font-size: 0.95rem;">
+            Soumettre l'évaluation
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- VUE ÉDITEUR & EXPORT CSV -->
+    <section id="editorView" class="section-card editor-panel">
+      <div class="section-header">
+        <span class="section-num">E</span>
+        <div>
+          <h2 class="section-title">Espace Éditeur, Répertoire des 23 Participants &amp; Export CSV</h2>
+          <p class="section-sub">Éditeurs configurés : aetienne@heal-haiti.org, gretha.fievre@gmail.com, samuel@heal-haiti.org.</p>
+        </div>
+      </div>
+
+      <div class="editor-auth-box">
+        <strong>Éditeurs autorisés :</strong>
+        <div class="chip-list">
+          <span class="chip">aetienne@heal-haiti.org</span>
+          <span class="chip">gretha.fievre@gmail.com</span>
+          <span class="chip">samuel@heal-haiti.org</span>
+        </div>
+        <div class="grid-2" style="margin-top: 0.85rem; margin-bottom: 0;">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="editorEmailInput">Adresse e-mail éditeur active</label>
+            <input type="email" id="editorEmailInput" value="samuel@heal-haiti.org" />
+          </div>
+          <div class="field" style="margin-bottom: 0; display: flex; align-items: flex-end; gap: 0.5rem;">
+            <button type="button" class="btn btn-primary" id="btnVerifyEditor">Valider l'accès éditeur</button>
+            <span id="editorAuthBadge" class="chip" style="background: #e6f7ea; color: #1b6e28;">Accès vérifié</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <strong id="responsesCountLabel">0 évaluation enregistrée</strong>
+          <span class="hint" style="display: inline; margin-left: 0.4rem;">(Stockage local du navigateur + export CSV UTF-8 compatible Excel)</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <button type="button" class="btn btn-green" id="btnExportCsvEditor">Télécharger CSV des réponses</button>
+          <button type="button" class="btn" id="btnExportParticipantsCsv">Télécharger CSV des 23 participants</button>
+          <button type="button" class="btn btn-danger" id="btnClearResponses">Effacer les réponses</button>
+        </div>
+      </div>
+
+      <div class="editor-auth-box" id="googleSheetsConfigBox" style="background:#f3fbf6; border-color:#c3e4cf;">
+        <strong>Synchronisation automatique vers Google Sheets :</strong>
+        <p class="hint" style="margin: 0.25rem 0 0.75rem;">
+          Chaque soumission est enregistrée localement (sécurité hors ligne) et envoyée automatiquement vers votre Google Sheet via un Web App Google Apps Script.
+        </p>
+        <div class="grid-2" style="margin-bottom: 0.75rem;">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="sheetsWebhookInput">URL du déploiement Google Apps Script (Web App)</label>
+            <input type="text" id="sheetsWebhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="field" style="margin-bottom: 0; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" class="btn btn-green" id="btnSaveWebhookUrl">Enregistrer l'URL</button>
+            <button type="button" class="btn" id="btnTestSheetsPing">Tester l'envoi</button>
+            <button type="button" class="btn btn-primary" id="btnRetryPendingSheets">Synchroniser en attente (<span id="pendingSheetsCount">0</span>)</button>
+          </div>
+        </div>
+        <details style="margin-top: 0.5rem;">
+          <summary style="cursor:pointer; font-weight:700; color:var(--navy); font-size:0.86rem;">Afficher le code Google Apps Script (doPost) à coller dans votre Google Sheet</summary>
+          <pre id="appsScriptSnippet" style="background:#14284b; color:#f3f7fb; padding:0.85rem; border-radius:8px; overflow-x:auto; font-size:0.78rem; margin-top:0.5rem;">function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("Reponses_IMPACT_2026") || ss.insertSheet("Reponses_IMPACT_2026");
+
+    var headers = [
+      "Date_soumission", "Nom_complet", "Email", "Telephone_WhatsApp", "Categorie",
+      "Institution", "Ville", "Satisfaction_1_5", "Accueil_1_5", "Impact_professionnel",
+      "Points_forts", "Points_a_ameliorer", "Recommandations", "Confiance_clinique",
+      "Frequence_application", "NPS_0_10", "Effets_observes", "Barrieres",
+      "Situation_reelle_appliquee", "Depistage_col_note_1_5", "Depistage_col_points_bons",
+      "Depistage_col_ameliorations", "Clinique_SM_note_1_5", "Clinique_SM_points_bons",
+      "Medicaments_SM_coches", "Suggestions_medicaments_SM",
+      "mod_leadership", "mod_sdi_ai", "mod_adult_med", "mod_mh_theory",
+      "mod_mh_clinic", "mod_obgyn_cervical", "mod_pelvic_exam", "mod_ped_onc_bcls"
+    ];
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(headers);
+    }
+
+    var row = [
+      data.submittedAt || new Date().toISOString(),
+      data.fullName || "",
+      data.email || "",
+      data.phone || "",
+      data.category || "",
+      data.institution || "",
+      data.city || "",
+      data.satisfaction || "",
+      data.welcomeRating || "",
+      data.proImpact || "",
+      data.strengths || "",
+      data.improvements || "",
+      data.recommendations || "",
+      data.confidenceGain || "",
+      data.applicationFreq || "",
+      data.npsScore || "",
+      Array.isArray(data.outcomes) ? data.outcomes.join(" | ") : (data.outcomes || ""),
+      data.barriers || "",
+      data.realCase || "",
+      data.cervicalRating || "",
+      data.cervicalGood || "",
+      data.cervicalImprove || "",
+      data.mhClinicRating || "",
+      data.mhClinicGood || "",
+      Array.isArray(data.meds) ? data.meds.join(" | ") : (data.meds || ""),
+      data.medSuggestionsText || "",
+      data.mod_leadership || "",
+      data.mod_sdi_ai || "",
+      data.mod_adult_med || "",
+      data.mod_mh_theory || "",
+      data.mod_mh_clinic || "",
+      data.mod_obgyn_cervical || "",
+      data.mod_pelvic_exam || "",
+      data.mod_ped_onc_bcls || ""
+    ];
+
+    sheet.appendRow(row);
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        </details>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 1.5rem;">
+        <table id="responsesTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Participant</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th>Satisfaction</th>
+              <th>Accueil</th>
+              <th>Dépistage Col</th>
+              <th>Clinique SM</th>
+              <th>Médicaments SM suggérés</th>
+              <th>Sheets</th>
+            </tr>
+          </thead>
+          <tbody id="responsesTableBody">
+            <tr><td colspan="10" style="text-align: center; color: var(--muted);">Aucune évaluation enregistrée pour le moment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 0 0 0.5rem; color: var(--navy); font-size: 1rem;">Répertoire complet des 23 participants</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nom</th>
+              <th>Email(s)</th>
+              <th>Téléphone / WhatsApp</th>
+              <th>Catégorie</th>
+              <th>Institution</th>
+            </tr>
+          </thead>
+          <tbody id="participantsDirectoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      HEAL Haïti — Programme IMPACT 2026 • Socle d'évaluation à 6 mois (Mai 2026)
+    </div>
+  </main>
+
+  <script>
+    const PAYLOAD = {"participants": [{"nom": "Pavelove Benoit", "email": "pavelovebenoit@gmail.com", "emails_all": "pavelovebenoit@gmail.com", "telephone": "35 77 4617", "ville": "Fort-liberté", "categorie": "Medecin", "institution": "Hôpital de Fort-liberté (HFL)", "fonction": "Médecin"}, {"nom": "Jergens Jean-Louis", "email": "jergensdoc@gmail.com", "emails_all": "jergensdoc@gmail.com, jergendoc@gmail.com", "telephone": "47862669", "ville": "Limonade", "categorie": "Medecin", "institution": "UEH-CHCL", "fonction": "Médecin"}, {"nom": "Jean Stenser Louis Joseph", "email": "jstencer19@gmail.com", "emails_all": "jstencer19@gmail.com", "telephone": "43478966", "ville": "Pignon", "categorie": "Medecin", "institution": "P-Hope", "fonction": "Médecin généraliste"}, {"nom": "Clivens Alcimbert", "email": "alcimbertclivensky10@gmail.com", "emails_all": "alcimbertclivensky10@gmail.com", "telephone": "36354552", "ville": "Cap-Haitien", "categorie": "Medecin", "institution": "Sante santé mental morne pélé", "fonction": "Médecin"}, {"nom": "Westephanie François", "email": "francoiswestephan@gmail.com", "emails_all": "francoiswestephan@gmail.com", "telephone": "41527335/34146115", "ville": "Cap-Haitien", "categorie": "Medecin", "institution": "Centre Hospitalier CERD", "fonction": "Médecin"}, {"nom": "Kandy Borgella", "email": "borg92kan@gmail.com", "emails_all": "borg92kan@gmail.com", "telephone": "50943079467", "ville": "Ouanaminthee", "categorie": "Medecin", "institution": "L&M Centre Medical de Ouanaminthe", "fonction": "Directeur Medical et Medecin de Servicee"}, {"nom": "Vanel Cantave", "email": "cantavevanel7@gmail.com", "emails_all": "cantavevanel7@gmail.com, vanelcantave7@gmail.com", "telephone": "44831872", "ville": "Cap-haïtien", "categorie": "Médecin résident", "institution": "Hôpital universitaire justinien", "fonction": "Resident en chirurgie"}, {"nom": "Tamara Ameda", "email": "jtamara61@gmail.com", "emails_all": "jtamara61@gmail.com", "telephone": "37611583", "ville": "Cap-Haïtien", "categorie": "Infirmier(ère) clinicien(ne)", "institution": "Hopital Universitaire Justinien", "fonction": "Infirmière case manager (ePTME)"}, {"nom": "Steevenson Alexandre", "email": "steevenson.alex4906@gmail.com", "emails_all": "steevenson.alex4906@gmail.com", "telephone": "50936059406", "ville": "Cap Haïtien", "categorie": "Medecin", "institution": "Polyclinique de Port Magot", "fonction": "Medecin de Service"}, {"nom": "Damaelle Gustave MARCELIN", "email": "damaellemetm@gmail.com", "emails_all": "damaellemetm@gmail.com", "telephone": "31998738", "ville": "Port-au-prince", "categorie": "Medecin", "institution": "Centre de Sante de Thomassin 25", "fonction": "Medecin Generaliste"}, {"nom": "Daniel Joseph", "email": "josephdaniel214@gmail.com", "emails_all": "josephdaniel214@gmail.com", "telephone": "+509 4321 2650", "ville": "Cap Haïtien", "categorie": "Medecin", "institution": "Sant Sante Mantal Mòn Pele", "fonction": "Directeur des soins de Santé"}, {"nom": "Lamercie ST-VIL", "email": "stvillamercie80@gmail.com", "emails_all": "stvillamercie80@gmail.com, lamercie.stvil@yahoo.com", "telephone": "509 4367 3946", "ville": "Port au prince", "categorie": "Infirmier(ère) clinicien(ne)", "institution": "Klinik Eritaj Ouest / ISPD", "fonction": "Infirmière clinicienne"}, {"nom": "Rijkaard Richemond", "email": "richemondrijkaard.93@gmail.com", "emails_all": "richemondrijkaard.93@gmail.com", "telephone": "3400-3919", "ville": "Cap-haitien", "categorie": "Medecin", "institution": "Université Quisqueya", "fonction": "Médecin"}, {"nom": "Eveline CASSEUS", "email": "casseuseme@gmail.com", "emails_all": "casseuseme@gmail.com", "telephone": "50940577764/37621844", "ville": "Hinche", "categorie": "Infirmière praticienne de famille", "institution": "Hôpital Ste Therese de Hinche", "fonction": "Infirmiere"}, {"nom": "Participant ajouté", "email": "fritzwerlynangrand09@gmail.com", "emails_all": "fritzwerlynangrand09@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "rikenciaclerfond2433@gmail.com", "emails_all": "rikenciaclerfond2433@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "jeanronyfrancois363@gmail.com", "emails_all": "jeanronyfrancois363@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "josephlouibens79@gmail.com", "emails_all": "josephlouibens79@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "louibelenda@gmail.com", "emails_all": "louibelenda@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "fendjz19@gmail.com", "emails_all": "fendjz19@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "rometbethel@gmail.com", "emails_all": "rometbethel@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "vrosequerline@gmail.com", "emails_all": "vrosequerline@gmail.com", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}, {"nom": "Participant ajouté", "email": "louibelenda@yahoo.fr", "emails_all": "louibelenda@yahoo.fr", "telephone": "", "ville": "", "categorie": "", "institution": "", "fonction": ""}]};
+    const PARTICIPANTS = PAYLOAD.participants;
+    const AUTHORIZED_EDITORS = [
+      "aetienne@heal-haiti.org",
+      "gretha.fievre@gmail.com",
+      "samuel@heal-haiti.org"
+    ];
+
+    const MODULES_LIST = [
+      { id: "mod_leadership", name: "Clinical Leadership, Professional Ethics & Cultural Humility", day: "Jour 1 — Fondamentaux" },
+      { id: "mod_sdi_ai", name: "Social Determinants, Provider Wellness & AI in Healthcare", day: "Jour 1 — Fondamentaux" },
+      { id: "mod_adult_med", name: "Hypertension/Stroke, Diabetes & Acute Coronary Syndrome", day: "Jour 2 — Médecine adulte" },
+      { id: "mod_mh_theory", name: "Trauma/PTSD, Mood Disorders, Anxiety/Psychosis & Pediatric MH", day: "Jour 2 — Santé mentale" },
+      { id: "mod_mh_clinic", name: "Mental Health Clinic (Clinique mobile de santé mentale)", day: "Jour 3 — Clinique mobile SM" },
+      { id: "mod_obgyn_cervical", name: "STI, Sensitive Patient Exam, Obstetric Emergencies & Cervical Screening", day: "Jour 4 — OB/GYN & Col de l'utérus" },
+      { id: "mod_pelvic_exam", name: "Pelvic Exam Training (Pratique examen pelvien / dépistage)", day: "Jour 4 — Pratique clinique" },
+      { id: "mod_ped_onc_bcls", name: "Asthma, Sickle Cell, Immunization, Breast Cancer & BCLS Certification", day: "Jour 5 — Pédiatrie, Onco & BCLS" }
+    ];
+
+    const STORAGE_RESPONSES_KEY = "heal_haiti_impact2026_responses_v1";
+    const STORAGE_DRAFT_KEY = "heal_haiti_impact2026_draft_v1";
+
+    const participantSelect = document.getElementById("participantSelect");
+    const modulesBody = document.getElementById("modulesRatingBody");
+    const directoryBody = document.getElementById("participantsDirectoryBody");
+    const form = document.getElementById("impactEvalForm");
+    const globalFeedback = document.getElementById("globalFeedback");
+
+    function initParticipants() {
+      PARTICIPANTS.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1}. ${p.nom} — ${p.emails_all}${p.telephone ? " (" + p.telephone + ")" : ""}`;
+        participantSelect.appendChild(opt);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(p.nom)}</td>
+          <td>${escapeHtml(p.emails_all)}</td>
+          <td>${escapeHtml(p.telephone || "—")}</td>
+          <td>${escapeHtml(p.categorie || "—")}</td>
+          <td>${escapeHtml(p.institution || "—")}</td>
+        `;
+        directoryBody.appendChild(tr);
+      });
+
+      participantSelect.addEventListener("change", () => {
+        const idx = parseInt(participantSelect.value, 10);
+        if (isNaN(idx) || !PARTICIPANTS[idx]) return;
+        const p = PARTICIPANTS[idx];
+        if (p.nom && p.nom !== "Participant ajouté") {
+          document.getElementById("fullName").value = p.nom;
+        }
+        if (p.email) {
+          document.getElementById("email").value = p.email;
+        }
+        if (p.telephone) {
+          document.getElementById("phone").value = p.telephone;
+        }
+        if (p.categorie) {
+          const catEl = document.getElementById("category");
+          const match = Array.from(catEl.options).find(o => o.value.toLowerCase().includes(p.categorie.toLowerCase().slice(0, 6)));
+          if (match) catEl.value = match.value;
+        }
+        if (p.institution) {
+          document.getElementById("institution").value = p.institution;
+        }
+        if (p.ville) {
+          document.getElementById("city").value = p.ville;
+        }
+        updateProgressAndSaveDraft();
+      });
+    }
+
+    function initModulesTable() {
+      MODULES_LIST.forEach(mod => {
+        const tr = document.createElement("tr");
+        const pills = [1, 2, 3, 4, 5].map(n => `
+          <label class="scale-pill" style="margin:0;">
+            <input type="radio" name="${mod.id}" value="${n}" />
+            <span style="min-width:34px; padding:0.3rem 0.45rem;">${n}</span>
+          </label>
+        `).join("");
+
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(mod.name)}</strong></td>
+          <td><span class="day-tag">${escapeHtml(mod.day)}</span></td>
+          <td><div class="scale-row">${pills}</div></td>
+        `;
+        modulesBody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getFormDataObj() {
+      const data = {};
+      ["fullName", "email", "phone", "category", "institution", "city", "proImpact", "strengths", "improvements", "recommendations", "confidenceGain", "applicationFreq", "npsScore", "barriers", "realCase", "cervicalGood", "cervicalImprove", "mhClinicGood", "medSuggestionsText"].forEach(id => {
+        const el = document.getElementById(id);
+        data[id] = el ? el.value.trim() : "";
+      });
+
+      ["satisfaction", "welcomeRating", "cervicalRating", "mhClinicRating"].forEach(rName => {
+        const checked = form.querySelector(`input[name="${rName}"]:checked`);
+        data[rName] = checked ? checked.value : "";
+      });
+
+      data.outcomes = Array.from(form.querySelectorAll('input[name="outcomes"]:checked')).map(cb => cb.value);
+      data.meds = Array.from(form.querySelectorAll('input[name="meds"]:checked')).map(cb => cb.value);
+
+      MODULES_LIST.forEach(mod => {
+        const checked = form.querySelector(`input[name="${mod.id}"]:checked`);
+        data[mod.id] = checked ? checked.value : "";
+      });
+
+      return data;
+    }
+
+    function updateProgressAndSaveDraft() {
+      const requiredIds = [
+        "fullName", "email", "phone", "category", "institution", "city",
+        "proImpact", "strengths", "improvements", "recommendations",
+        "confidenceGain", "applicationFreq", "npsScore",
+        "realCase", "cervicalGood", "mhClinicGood", "medSuggestionsText"
+      ];
+      const requiredRadios = ["satisfaction", "welcomeRating", "cervicalRating", "mhClinicRating"];
+
+      let filled = 0;
+      const total = requiredIds.length + requiredRadios.length;
+
+      requiredIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value.trim() !== "") filled++;
+      });
+
+      requiredRadios.forEach(rName => {
+        if (form.querySelector(`input[name="${rName}"]:checked`)) filled++;
+      });
+
+      const pct = Math.round((filled / total) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressLabel").textContent = `Progression des champs obligatoires : ${pct}% (${filled}/${total})`;
+
+      try {
+        localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(getFormDataObj()));
+        document.getElementById("draftStatus").textContent = "Brouillon enregistré automatiquement";
+      } catch (e) {}
+    }
+
+    function restoreDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        Object.keys(d).forEach(key => {
+          const el = document.getElementById(key);
+          if (el && typeof d[key] === "string") {
+            el.value = d[key];
+          }
+        });
+        ["satisfaction", "welcomeRating", "cervicalRating", "mhClinicRating", ...MODULES_LIST.map(m => m.id)].forEach(rName => {
+          if (d[rName]) {
+            const radio = form.querySelector(`input[name="${rName}"][value="${d[rName]}"]`);
+            if (radio) radio.checked = true;
+          }
+        });
+        (d.outcomes || []).forEach(val => {
+          const cb = form.querySelector(`input[name="outcomes"][value="${CSS.escape(val)}"]`);
+          if (cb) cb.checked = true;
+        });
+        (d.meds || []).forEach(val => {
+          const cb = form.querySelector(`input[name="meds"][value="${CSS.escape(val)}"]`);
+          if (cb) cb.checked = true;
+        });
+      } catch (e) {}
+      updateProgressAndSaveDraft();
+    }
+
+    function validateForm(data) {
+      let valid = true;
+      form.querySelectorAll(".error-border").forEach(el => el.classList.remove("error-border"));
+      form.querySelectorAll(".error-msg.visible").forEach(el => el.classList.remove("visible"));
+
+      const reqFields = [
+        "fullName", "email", "phone", "category", "institution", "city",
+        "proImpact", "strengths", "improvements", "recommendations",
+        "confidenceGain", "applicationFreq", "npsScore",
+        "realCase", "cervicalGood", "mhClinicGood", "medSuggestionsText"
+      ];
+
+      reqFields.forEach(id => {
+        const el = document.getElementById(id);
+        const errEl = document.getElementById("err-" + id);
+        if (!data[id]) {
+          valid = false;
+          if (el) el.classList.add("error-border");
+          if (errEl) errEl.classList.add("visible");
+        } else if (id === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data[id])) {
+          valid = false;
+          if (el) el.classList.add("error-border");
+          if (errEl) errEl.classList.add("visible");
+        }
+      });
+
+      ["satisfaction", "welcomeRating", "cervicalRating", "mhClinicRating"].forEach(rName => {
+        const errEl = document.getElementById("err-" + rName);
+        if (!data[rName]) {
+          valid = false;
+          if (errEl) errEl.classList.add("visible");
+        }
+      });
+
+      return valid;
+    }
+
+    function loadResponses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_RESPONSES_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResponses(list) {
+      localStorage.setItem(STORAGE_RESPONSES_KEY, JSON.stringify(list));
+      initSheetsWebhookUi();
+    renderResponsesTable();
+    }
+
+    function renderResponsesTable() {
+      const list = loadResponses();
+      document.getElementById("responsesCountLabel").textContent =
+        `${list.length} évaluation${list.length > 1 ? "s" : ""} enregistrée${list.length > 1 ? "s" : ""}`;
+
+      const tbody = document.getElementById("responsesTableBody");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: var(--muted);">Aucune évaluation enregistrée pour le moment.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const medsText = [
+          ...(item.meds || []),
+          item.medSuggestionsText || ""
+        ].filter(Boolean).join(" — ");
+
+        return `
+          <tr>
+            <td>${escapeHtml(item.submittedAt ? item.submittedAt.slice(0, 10) : "")}</td>
+            <td><strong>${escapeHtml(item.fullName)}</strong></td>
+            <td>${escapeHtml(item.email)}</td>
+            <td>${escapeHtml(item.phone)}</td>
+            <td>${escapeHtml(item.satisfaction)}/5</td>
+            <td>${escapeHtml(item.welcomeRating)}/5</td>
+            <td>${escapeHtml(item.cervicalRating)}/5</td>
+            <td>${escapeHtml(item.mhClinicRating)}/5</td>
+            <td>${escapeHtml(medsText)}</td>
+            <td>${item.sheetsSynced ? '<span class="chip" style="background:#e6f7ea;color:#1b6e28;">Envoyé</span>' : '<span class="chip" style="background:#fff4e0;color:#8a5300;">En attente</span>'}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? "").replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const lines = [
+        headers.map(csvCell).join(";"),
+        ...rows.map(r => r.map(csvCell).join(";"))
+      ];
+      const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportResponsesCsv() {
+      const list = loadResponses();
+      if (!list.length) {
+        showAlert("info", "Aucune réponse enregistrée à exporter pour le moment. Vous pouvez d'abord soumettre ou tester une évaluation.");
+        return;
+      }
+
+      const headers = [
+        "Date_soumission", "Nom_complet", "Email", "Telephone_WhatsApp", "Categorie",
+        "Institution", "Ville", "Satisfaction_1_5", "Accueil_1_5", "Impact_professionnel",
+        "Points_forts", "Points_a_ameliorer", "Recommandations", "Confiance_clinique",
+        "Frequence_application", "NPS_0_10", "Effets_observes", "Barrieres",
+        "Situation_reelle_appliquee", "Depistage_col_note_1_5", "Depistage_col_points_bons",
+        "Depistage_col_ameliorations", "Clinique_SM_note_1_5", "Clinique_SM_points_bons",
+        "Medicaments_SM_coches", "Suggestions_medicaments_SM",
+        ...MODULES_LIST.map(m => m.id)
+      ];
+
+      const rows = list.map(item => [
+        item.submittedAt || "",
+        item.fullName || "",
+        item.email || "",
+        item.phone || "",
+        item.category || "",
+        item.institution || "",
+        item.city || "",
+        item.satisfaction || "",
+        item.welcomeRating || "",
+        item.proImpact || "",
+        item.strengths || "",
+        item.improvements || "",
+        item.recommendations || "",
+        item.confidenceGain || "",
+        item.applicationFreq || "",
+        item.npsScore || "",
+        (item.outcomes || []).join(" | "),
+        item.barriers || "",
+        item.realCase || "",
+        item.cervicalRating || "",
+        item.cervicalGood || "",
+        item.cervicalImprove || "",
+        item.mhClinicRating || "",
+        item.mhClinicGood || "",
+        (item.meds || []).join(" | "),
+        item.medSuggestionsText || "",
+        ...MODULES_LIST.map(m => item[m.id] || "")
+      ]);
+
+      downloadCsv("evaluation_IMPACT_2026_6mois_HEAL_Haiti.csv", headers, rows);
+    }
+
+    function exportParticipantsCsv() {
+      const headers = ["Numero", "Nom", "Email", "Tous_emails", "Telephone_WhatsApp", "Categorie", "Institution", "Ville"];
+      const rows = PARTICIPANTS.map((p, idx) => [
+        idx + 1, p.nom, p.email, p.emails_all, p.telephone, p.categorie, p.institution, p.ville
+      ]);
+      downloadCsv("participants_IMPACT_2026_HEAL_Haiti.csv", headers, rows);
+    }
+
+    function showAlert(type, message) {
+      const cls = type === "success" ? "alert-success" : (type === "error" ? "alert-error" : "alert-info");
+      globalFeedback.innerHTML = `<div class="alert ${cls}">${escapeHtml(message)}</div>`;
+      globalFeedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    const DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL = "";
+    const STORAGE_WEBHOOK_KEY = "heal_haiti_impact2026_sheets_url_v1";
+
+    function getGoogleSheetsWebhookUrl() {
+      try {
+        const saved = (localStorage.getItem(STORAGE_WEBHOOK_KEY) || "").trim();
+        if (saved) return saved;
+      } catch (e) {}
+      if (DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL && !DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL.includes("COLLER_VOTRE_URL_APPS_SCRIPT_ICI")) {
+        return DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL.trim();
+      }
+      return "";
+    }
+
+    function initSheetsWebhookUi() {
+      const input = document.getElementById("sheetsWebhookInput");
+      if (input) {
+        input.value = getGoogleSheetsWebhookUrl();
+      }
+      updatePendingSheetsBadge();
+    }
+
+    function updatePendingSheetsBadge() {
+      const list = loadResponses();
+      const pendingCount = list.filter(r => !r.sheetsSynced).length;
+      const badge = document.getElementById("pendingSheetsCount");
+      if (badge) badge.textContent = String(pendingCount);
+    }
+
+    async function sendToGoogleSheets(record) {
+      const url = getGoogleSheetsWebhookUrl();
+      if (!url || !/^https?:\/\//i.test(url)) {
+        return { sent: false, reason: "URL Google Apps Script non configurée" };
+      }
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(record)
+        });
+        return { sent: true };
+      } catch (err) {
+        return { sent: false, reason: err.message || String(err) };
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = getFormDataObj();
+      if (!validateForm(data)) {
+        showAlert("error", "Veuillez compléter tous les champs obligatoires marqués d'un astérisque (*) avant de soumettre.");
+        const firstErr = form.querySelector(".error-border") || form.querySelector(".error-msg.visible");
+        if (firstErr) firstErr.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const btnSubmit = form.querySelector('button[type="submit"]');
+      const originalText = btnSubmit ? btnSubmit.textContent : "Soumettre l'évaluation";
+      if (btnSubmit) {
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Envoi en cours...";
+      }
+
+      const list = loadResponses();
+      const record = { ...data, submittedAt: new Date().toISOString(), sheetsSynced: false };
+      const syncResult = await sendToGoogleSheets(record);
+      record.sheetsSynced = Boolean(syncResult.sent);
+
+      list.push(record);
+      saveResponses(list);
+      updatePendingSheetsBadge();
+
+      localStorage.removeItem(STORAGE_DRAFT_KEY);
+      form.reset();
+      updateProgressAndSaveDraft();
+
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = originalText;
+      }
+
+      if (syncResult.sent) {
+        showAlert("success", `Évaluation enregistrée localement et envoyée automatiquement vers Google Sheets pour ${record.fullName} (${record.email}). Total enregistré : ${list.length}.`);
+      } else {
+        showAlert("success", `Évaluation enregistrée localement pour ${record.fullName} (${record.email}). Envoi Google Sheets en attente : ${syncResult.reason}. Total enregistré : ${list.length}.`);
+      }
+    });
+
+    document.getElementById("btnSaveWebhookUrl").addEventListener("click", () => {
+      const input = document.getElementById("sheetsWebhookInput");
+      const val = (input ? input.value : "").trim();
+      try {
+        if (val) {
+          localStorage.setItem(STORAGE_WEBHOOK_KEY, val);
+          showAlert("success", "URL Google Apps Script enregistrée pour l'envoi automatique vers Google Sheets.");
+        } else {
+          localStorage.removeItem(STORAGE_WEBHOOK_KEY);
+          showAlert("info", "URL Google Apps Script effacée.");
+        }
+      } catch (e) {
+        showAlert("error", "Impossible d'enregistrer l'URL dans le stockage local.");
+      }
+    });
+
+    document.getElementById("btnTestSheetsPing").addEventListener("click", async () => {
+      const testRecord = {
+        submittedAt: new Date().toISOString(),
+        fullName: "TEST SYNCHRONISATION IMPACT 2026",
+        email: "samuel@heal-haiti.org",
+        phone: "",
+        category: "Test système",
+        institution: "HEAL Haïti",
+        city: "Cap-Haïtien",
+        satisfaction: "5",
+        welcomeRating: "5",
+        proImpact: "Vérification automatique de connexion Google Sheets",
+        strengths: "Test",
+        improvements: "Aucun",
+        recommendations: "Aucun",
+        confidenceGain: "5 - Très élevée",
+        applicationFreq: "Quotidienne",
+        npsScore: "10",
+        outcomes: [],
+        barriers: "",
+        realCase: "Test technique de liaison webhook",
+        cervicalRating: "5",
+        cervicalGood: "Test",
+        cervicalImprove: "",
+        mhClinicRating: "5",
+        mhClinicGood: "Test",
+        meds: [],
+        medSuggestionsText: "Test de ping vers Google Sheets"
+      };
+      const res = await sendToGoogleSheets(testRecord);
+      if (res.sent) {
+        showAlert("success", "Requête de test envoyée vers Google Sheets. Vérifiez l'onglet « Reponses_IMPACT_2026 » dans votre feuille.");
+      } else {
+        showAlert("error", "Échec de l'envoi test : " + res.reason);
+      }
+    });
+
+    document.getElementById("btnRetryPendingSheets").addEventListener("click", async () => {
+      const list = loadResponses();
+      const pendingIndexes = list.map((r, i) => (!r.sheetsSynced ? i : -1)).filter(i => i >= 0);
+      if (!pendingIndexes.length) {
+        showAlert("info", "Aucune évaluation en attente de synchronisation Google Sheets.");
+        return;
+      }
+      let syncedNow = 0;
+      for (const idx of pendingIndexes) {
+        const res = await sendToGoogleSheets(list[idx]);
+        if (res.sent) {
+          list[idx].sheetsSynced = true;
+          syncedNow++;
+        }
+      }
+      saveResponses(list);
+      updatePendingSheetsBadge();
+      if (syncedNow > 0) {
+        showAlert("success", `${syncedNow} évaluation(s) synchronisée(s) vers Google Sheets.`);
+      } else {
+        showAlert("error", "Aucune évaluation n'a pu être synchronisée. Vérifiez l'URL Google Apps Script et la connexion internet.");
+      }
+    });
+
+    form.addEventListener("input", updateProgressAndSaveDraft);
+    form.addEventListener("change", updateProgressAndSaveDraft);
+
+    document.getElementById("btnResetForm").addEventListener("click", () => {
+      form.reset();
+      localStorage.removeItem(STORAGE_DRAFT_KEY);
+      form.querySelectorAll(".error-border").forEach(el => el.classList.remove("error-border"));
+      form.querySelectorAll(".error-msg.visible").forEach(el => el.classList.remove("visible"));
+      updateProgressAndSaveDraft();
+      showAlert("info", "Le formulaire a été réinitialisé.");
+    });
+
+    const participantView = document.getElementById("participantView");
+    const editorView = document.getElementById("editorView");
+
+    document.getElementById("btnSwitchParticipant").addEventListener("click", () => {
+      participantView.classList.remove("hidden");
+      editorView.classList.remove("active");
+    });
+
+    document.getElementById("btnSwitchEditor").addEventListener("click", () => {
+      participantView.classList.add("hidden");
+      editorView.classList.add("active");
+      renderResponsesTable();
+    });
+
+    document.getElementById("btnVerifyEditor").addEventListener("click", () => {
+      const val = document.getElementById("editorEmailInput").value.trim().toLowerCase();
+      const badge = document.getElementById("editorAuthBadge");
+      if (AUTHORIZED_EDITORS.includes(val)) {
+        badge.textContent = "Éditeur autorisé : " + val;
+        badge.style.background = "#e6f7ea";
+        badge.style.color = "#1b6e28";
+        showAlert("success", `Accès éditeur confirmé pour ${val}.`);
+      } else {
+        badge.textContent = "Email non listé comme éditeur";
+        badge.style.background = "#ffe9e9";
+        badge.style.color = "#c62828";
+        showAlert("error", "Cette adresse ne figure pas parmi les éditeurs autorisés (aetienne@heal-haiti.org, gretha.fievre@gmail.com, samuel@heal-haiti.org).");
+      }
+    });
+
+    document.getElementById("btnQuickCsv").addEventListener("click", exportResponsesCsv);
+    document.getElementById("btnExportCsvEditor").addEventListener("click", exportResponsesCsv);
+    document.getElementById("btnExportParticipantsCsv").addEventListener("click", exportParticipantsCsv);
+
+    document.getElementById("btnClearResponses").addEventListener("click", () => {
+      if (confirm("Supprimer toutes les réponses d'évaluation enregistrées localement ?")) {
+        saveResponses([]);
+        showAlert("info", "Toutes les réponses locales ont été effacées.");
+      }
+    });
+
+    initParticipants();
+    initModulesTable();
+    restoreDraft();
+    renderResponsesTable();
+  </script>
+</body>
+</html>
